@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>İyi ki Doğdun ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html, body {
+    margin:0;
+    padding:0;
+    height:100%;
+    overflow:hidden;         /* scroll yok */
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    height: 100vh;
+    width: 100vw;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: radial-gradient(circle at bottom, #ff7ca3, #7f2cc8 60%, #12061f);
+    color:white;
+    position:relative;
+  }
+
+  /* Arka plan kalpleri */
+  .heart {
+    position:absolute;
+    width:16px;
+    height:16px;
+    background:rgba(255,255,255,0.85);
+    transform:rotate(45deg);
+    border-radius:4px;
+    top:110%;
+    animation: floatUp linear infinite;
+    opacity:0.8;
+  }
+  .heart::before,
+  .heart::after {
+    content:"";
+    position:absolute;
+    width:16px;
+    height:16px;
+    background:inherit;
+    border-radius:50%;
+  }
+  .heart::before { top:-8px; left:0; }
+  .heart::after { left:-8px; top:0; }
+
+  @keyframes floatUp {
+    0% { transform:translateY(0) rotate(45deg) scale(1); opacity:0; }
+    20% { opacity:1; }
+    100% { transform:translateY(-120vh) rotate(45deg) scale(1.4); opacity:0; }
+  }
+
+  .scene {
+    width: 90%;
+    max-width: 460px;
+    text-align:center;
+    z-index:2;
+  }
+
+  .headline {
+    font-size:1.9rem;
+    margin-bottom:6px;
+    text-shadow:0 0 10px rgba(255,200,245,0.7);
+  }
+
+  .name {
+    font-size:2.2rem;
+    font-weight:700;
+    background: linear-gradient(45deg, #ffe3f4, #fff);
+    -webkit-background-clip:text;
+    color:transparent;
+    margin-bottom:15px;
+  }
+
+  .sub { font-size:0.9rem; opacity:0.8; margin-bottom:16px; }
+
+  /* Zarf büyük versiyon */
+  .envelope-wrapper {
+    perspective:1500px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .envelope {
+    width: 330px;
+    height: 220px;
+    position:relative;
+    cursor:pointer;
+  }
+
+  .envelope-body {
+    position:absolute;
+    inset:0;
+    background:#ffd4e2;
+    border-radius:16px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.35);
+    overflow:hidden;
+  }
+
+  .envelope-front {
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,#ff9fb8,#ffc7e8);
+    clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);
+  }
+
+  .envelope-flap {
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,#ff8bad,#ffb1da);
+    clip-path:polygon(0 0,100% 0,50% 65%);
+    transform-origin:top;
+    transform:rotateX(0deg);
+    transition:transform .8s ease;
+  }
+
+  .envelope-heart {
+    width:40px;
+    height:40px;
+    position:absolute;
+    top:56%;
+    left:50%;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:#ff3f7d;
+    border-radius:6px;
+    box-shadow:0 0 12px rgba(255,40,120,0.7);
+  }
+  .envelope-heart::before,
+  .envelope-heart::after {
+    content:"";
+    position:absolute;
+    width:40px;
+    height:40px;
+    background:#ff3f7d;
+    border-radius:50%;
+  }
+  .envelope-heart::before { top:-20px; left:0; }
+  .envelope-heart::after { left:-20px; top:0; }
+
+  .tap-text {
+    margin-top:10px;
+    opacity:0.8;
+  }
+
+  /* MEKTUP POPUP */
+  .letter-popup {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(5px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    visibility:hidden;
+    transition:.35s ease;
+    z-index:999;
+  }
+
+  .letter-popup.show {
+    opacity:1;
+    visibility:visible;
+  }
+
+  .letter-box {
+    width: 85%;
+    max-width: 420px;
+    background:white;
+    color:#3a1f33;
+    border-radius:20px;
+    padding:22px 20px 26px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.4);
+    animation: pop .55s ease;
+  }
+
+  @keyframes pop {
+    0% { transform:scale(0.7); opacity:0; }
+    100% { transform:scale(1); opacity:1; }
+  }
+
+  .letter-title { font-size:1.1rem; font-weight:600; margin-bottom:12px; }
+  .letter-content { font-size:0.95rem; line-height:1.75; }
+  .letter-footer { margin-top:14px; opacity:0.7; font-size:0.9rem; }
+
+  .close-letter {
+    margin-top:18px;
+    font-size:0.9rem;
+    opacity:0.7;
+    text-align:center;
+  }
+
+  /* SÜRPRİZ BUTONU */
+  .surprise-btn {
+    margin-top:28px;
+    padding:12px 30px;
+    background:linear-gradient(135deg,#ff74b8,#ffb3d9);
+    color:#3a1026;
+    border:none;
+    font-weight:600;
+    font-size:1rem;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 8px 22px rgba(0,0,0,0.35);
+    display:none;
+  }
+
+  .scene.opened .surprise-btn {
+    display:inline-block;
+  }
+
+  /* 3 KARTLI SÜRPRİZ POPUP */
+  .choice-popup {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(6px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    visibility:hidden;
+    transition:.35s ease;
+    z-index:1500;
+  }
+
+  .choice-popup.show {
+    opacity:1;
+    visibility:visible;
+  }
+
+  .choice-box {
+    width:90%;
+    max-width:480px;
+    background:rgba(18,6,31,0.95);
+    border-radius:22px;
+    padding:20px 18px 22px;
+    box-shadow:0 0 25px rgba(0,0,0,0.6);
+    text-align:center;
+  }
+
+  .choice-title {
+    font-size:1.4rem;
+    margin-bottom:4px;
+  }
+
+  .choice-sub {
+    font-size:0.9rem;
+    opacity:0.85;
+    margin-bottom:14px;
+  }
+
+  .choice-grid {
+    display:flex;
+    gap:10px;
+    justify-content:space-between;
+    flex-wrap:wrap;
+  }
+
+  /* Kart – flip yapısı */
+  .choice-card {
+    flex:1 1 30%;
+    min-width:95px;
+    height:130px;
+    position:relative;
+    perspective:1000px;
+    border-radius:14px;
+    cursor:pointer;
+    transition: box-shadow .25s ease, border-color .25s ease;
+    border:1px solid rgba(255,255,255,0.15);
+  }
+
+  .choice-card-inner {
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    transform-style:preserve-3d;
+    transition: transform .5s ease;
+  }
+
+  .card-face {
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    backface-visibility:hidden;
+    padding:8px;
+  }
+
+  /* ARKA YÜZ – tek kırmızı kalp */
+  .card-back {
+    background:rgba(255,255,255,0.06);
+    font-size:2rem;
+  }
+  .card-back span {
+    color:#ff3f7d;
+  }
+
+  /* ÖN YÜZ – emoji + yazı */
+  .card-front {
+    background:rgba(255,255,255,0.03);
+    transform:rotateY(180deg);
+  }
+
+  .choice-heart-front {
+    font-size:1.6rem;
+    margin-bottom:5px;
+  }
+  .choice-label {
+    font-size:0.8rem;
+    line-height:1.3;
+    text-align:center;
+  }
+
+  /* Çevrilmiş = ön yüz görünür */
+  .choice-card.flipped .choice-card-inner {
+    transform:rotateY(180deg);
+  }
+
+  .choice-card.selected {
+    box-shadow:0 8px 20px rgba(0,0,0,0.45);
+    border-color:#ffb3d9;
+  }
+
+  .choice-card.revealed {
+    box-shadow:0 0 16px rgba(255,200,230,0.5);
+    border-color:#ffdeeb;
+  }
+
+  .choice-result {
+    margin-top:14px;
+    font-size:0.95rem;
+  }
+
+  .choice-all {
+    margin-top:6px;
+    font-size:0.9rem;
+    opacity:0;
+    transition:.3s ease;
+  }
+
+  .choice-all.show {
+    opacity:1;
+  }
+
+  .choice-close {
+    margin-top:10px;
+    font-size:0.8rem;
+    opacity:0.7;
+  }
+
+  @media(max-width:480px){
+    .choice-card { min-width:90px; height:120px; }
+    .headline{font-size:1.7rem;}
+    .name{font-size:2rem;}
+  }
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<div class="scene" id="scene">
+
+  <div class="headline">İyi ki Doğdun</div>
+  <div class="name">Arzum ❤️</div>
+  <div class="sub">Kalbe dokun, sana özel bir mektup açılacak 💌</div>
+
+  <div class="envelope-wrapper">
+    <div class="envelope" id="envelope">
+      <div class="envelope-body">
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-heart"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tap-text">Kalbe dokun 💖</div>
+
+  <button class="surprise-btn" id="surpriseBtn">Sevgilim, sana olan sürprizim 🎁</button>
+</div>
+
+<!-- MEKTUP POPUP -->
+<div class="letter-popup" id="letterPopup">
+  <div class="letter-box">
+      <div class="letter-title">Sevgili Arzum,</div>
+
+      <div class="letter-content">
+        Sen benim dünyamın en güzel çiçeği, en tatlı melodisi ve en derin tutkususun.
+        Seni sevmek, üzüldüğünde de sevindiğinde de yanında olup yaslanacağın bir dağ olmak,
+        hayatımın en büyük mutluluğu. İyi ki varsın, iyi ki doğdun... 💖
+      </div>
+
+      <div class="letter-footer">
+        Bu kalp hep seninle... 💌
+      </div>
+
+      <div class="close-letter">(Mektubu kapatmak için dokun)</div>
+  </div>
+</div>
+
+<!-- 3 KARTLI SÜRPRİZ POPUP -->
+<div class="choice-popup" id="choicePopup">
+  <div class="choice-box">
+    <div class="choice-title">Sana bir sürprizim var 💖</div>
+    <div class="choice-sub">Bugün için birini seç bakalım, hangisi olsun? 🙂</div>
+
+    <div class="choice-grid">
+      <!-- 1. Kart: Çiçek buketi -->
+      <div class="choice-card" data-label="Çiçeklerle dolu bir buket">
+        <div class="choice-card-inner">
+          <!-- arka yüz -->
+          <div class="card-face card-back">
+            <span>❤</span>
+          </div>
+          <!-- ön yüz -->
+          <div class="card-face card-front">
+            <div class="choice-heart-front">🌹</div>
+            <div class="choice-label">Çiçeklerle dolu<br>bir buket</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Kart: Akşam yemeği -->
+      <div class="choice-card" data-label="Güzel bir akşam yemeği">
+        <div class="choice-card-inner">
+          <div class="card-face card-back">
+            <span>❤</span>
+          </div>
+          <div class="card-face card-front">
+            <div class="choice-heart-front">🍽️</div>
+            <div class="choice-label">Beraber güzel<br>bir akşam yemeği</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Kart: Sarılma -->
+      <div class="choice-card" data-label="Sevgi dolu bir sarılma">
+        <div class="choice-card-inner">
+          <div class="card-face card-back">
+            <span>❤</span>
+          </div>
+          <div class="card-face card-front">
+            <div class="choice-heart-front">🤗</div>
+            <div class="choice-label">Sevgi dolu<br>bir sarılma</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="choice-result" id="choiceResult"></div>
+    <div class="choice-all" id="choiceAll">
+      Seni çok seviyorum... Aslında <strong>hepsi</strong> senin için olacak. 🌹🍽️🤗
+    </div>
+    <div class="choice-close">(Kapatmak için herhangi bir yere dokunabilirsin)</div>
+  </div>
+</div>
+
+<script>
+  // Arka plan kalpleri
+  function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*7+6)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),15000);
+  }
+  setInterval(createHeart,200);
+
+  const scene=document.getElementById("scene");
+  const envelope=document.getElementById("envelope");
+  const flap=document.querySelector(".envelope-flap");
+  const letterPopup=document.getElementById("letterPopup");
+  const surpriseBtn=document.getElementById("surpriseBtn");
+
+  const choicePopup=document.getElementById("choicePopup");
+  const choiceCards=document.querySelectorAll(".choice-card");
+  const choiceResult=document.getElementById("choiceResult");
+  const choiceAll=document.getElementById("choiceAll");
+
+  // Zarf → mektup
+  envelope.addEventListener("click", () => {
+    flap.style.transform="rotateX(180deg)";
+    scene.classList.add("opened");
+    setTimeout(()=>{
+      letterPopup.classList.add("show");
+    }, 500);
+  });
+
+  // Mektubu kapatma
+  letterPopup.addEventListener("click", ()=>{
+    letterPopup.classList.remove("show");
+  });
+
+  // Sürpriz butonu → 3 kartlı popup
+  surpriseBtn.addEventListener("click", ()=>{
+    choicePopup.classList.add("show");
+    // reset
+    choiceResult.innerHTML="";
+    choiceAll.classList.remove("show");
+    alreadyChosen=false;
+    choiceCards.forEach(c=>{
+      c.classList.remove("selected","revealed","flipped");
+    });
+  });
+
+  let alreadyChosen=false;
+
+  // Kart seçimi
+  choiceCards.forEach(card=>{
+    card.addEventListener("click", (e)=>{
+      e.stopPropagation(); // popup kapanmasın
+      if(alreadyChosen) return;
+      alreadyChosen=true;
+
+      const label=card.getAttribute("data-label");
+      card.classList.add("selected","flipped");
+
+      choiceResult.innerHTML=`Seçimin: <strong>${label}</strong> 💖`;
+
+      // 3.2 saniye sonra diğer kartlar da açılsın
+      setTimeout(()=>{
+        choiceCards.forEach(c=>{
+          c.classList.add("flipped","revealed");
+        });
+        choiceAll.classList.add("show");
+      }, 3200); // 3–4 saniye arası
+    });
+  });
+
+  // Popup dışına tıklayınca kapanır
+  choicePopup.addEventListener("click",(e)=>{
+    if(e.target===choicePopup){
+      choicePopup.classList.remove("show");
+    }
+  });
+</script>
+
+</body>
+</html>
